@@ -53,10 +53,7 @@ export const ExportPeriodicialProductionErrorDetailReport = (_props: {
       if (!check.ok) {
         toaster.toast({
           title: "Error",
-          description:
-            check.status === 401
-              ? "Your session has expired. Please log in again."
-              : "Download failed",
+          description: "Download failed",
         });
         return;
       }

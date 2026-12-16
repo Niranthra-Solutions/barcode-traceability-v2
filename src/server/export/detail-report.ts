@@ -2,7 +2,6 @@ import { type NextRequest } from "next/server";
 import { and, asc, eq, gte, lt } from "drizzle-orm";
 import { barcode, type Barcode } from "@/server/db/schema";
 import { db } from "@/server/db";
-import { getServerAuthSession } from "@/server/auth";
 import { dayRange } from "@/server/query";
 
 export const DETAIL_COLUMN_HEADERS = [
@@ -32,13 +31,6 @@ export type DetailExportParams = {
 export async function resolveDetailExport(
   req: NextRequest,
 ): Promise<{ response: Response } | { params: DetailExportParams }> {
-  const session = await getServerAuthSession();
-  if (!session) {
-    return {
-      response: Response.json({ error: "Unauthorized" }, { status: 401 }),
-    };
-  }
-
   const { searchParams } = new URL(req.url);
   const from = searchParams.get("from");
   const to = searchParams.get("to");

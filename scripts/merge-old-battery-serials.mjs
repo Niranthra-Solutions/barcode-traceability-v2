@@ -18,6 +18,7 @@ const connect = (uri) =>
     dateStrings: true,
     supportBigNumbers: true,
     bigNumberStrings: true,
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === "true",
   });
 
 const COLUMNS = [
@@ -36,8 +37,14 @@ const COLUMNS = [
   "productcode",
 ];
 
-const oldDb = await connect(OLD_URL);
-const newDb = await connect(NEW_URL);
+const oldDb = await connect(OLD_URL).catch((e) => {
+  console.error("OLD server failed:", e.message);
+  process.exit(1);
+});
+const newDb = await connect(NEW_URL).catch((e) => {
+  console.error("NEW server failed:", e.message);
+  process.exit(1);
+});
 
 const [[{ maxId }]] = await newDb.query("SELECT COALESCE(MAX(id), 0) AS maxId FROM barcode");
 const [[{ oldRows, oldMax }]] = await oldDb.query(

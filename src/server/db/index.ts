@@ -13,6 +13,7 @@ const createPool = () =>
     keepAliveInitialDelay: 10_000,
     timezone: "Z",
     supportBigNumbers: true,
+    allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === "true",
   });
 
 const globalForDb = globalThis as unknown as {
